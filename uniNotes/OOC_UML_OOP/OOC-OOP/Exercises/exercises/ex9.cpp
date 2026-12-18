@@ -3,31 +3,31 @@
 typedef std::string string;
 
 class Student{
-    
+
     private:
         string student_id;
         string student_name;
         double math_grade;
         double python_grade;
-        
+
     public:
         void setID(string id) { student_id = id; }
         void setName(string name) { student_name = name; }
-        void setMathGrade(double grade) { 
-            
-            math_grade = grade; 
-            
+        void setMathGrade(double grade) {
+
+            math_grade = grade;
+
             if( math_grade < 0 || math_grade > 20){
                    std::cout << "Invalid Grade. In object " << getName() << ". In method setMathGrade."<< std::endl <<
                        "Make sure the grade is within the interval [0; 20]." << std::endl;
                    math_grade = 0;
                    return;
             }
-            
+
         }
-        
-        void setPythonGrade(double grade) { 
-            python_grade = grade; 
+
+        void setPythonGrade(double grade) {
+            python_grade = grade;
 
             if (python_grade > 20 || python_grade < 0){
                 std::cout << "Invalid Grade. In object " << getName() << ". In method setPythonGrade."<< std::endl <<
@@ -35,7 +35,7 @@ class Student{
                python_grade = 0;
                return;
             }
-            
+
         }
 
         string getID() const { return student_id; }
@@ -57,7 +57,7 @@ class Student{
                return;
             }
             python_grade = mark1;
-            
+
             if (mark2 > 20 || mark2 < 0){
                 std::cout << "Invalid Grade. In object " << getName() << ". In method updateMarks, Math Grade." << std::endl <<
                     "Make sure the grade is within the interval [0; 20]." << std::endl;
@@ -71,18 +71,18 @@ class Student{
         }
 
         void display() const {
-            std::cout << "ID: " + getID() << std::endl 
+            std::cout << "ID: " + getID() << std::endl
             << "Name: " + getName() << std::endl
             << "Math Grade: " << getMathGrade() << std::endl
             << "Python Grade: " << getPythonGrade() << std::endl
             << "Average Grade: " << average() << std::endl;
         }
-    
+
 };
 
 void empty_line() { std::cout << std::endl; }
 
-void displayStudent( const Student& s ) { std::cout << s.getID(); }
+void displayStudentID( const Student& s ) { std::cout << s.getID(); }
 
 int main(){
 
@@ -102,12 +102,12 @@ int main(){
     empty_line();
     delete s;
 
-    displayStudent(Rebecca);
+    displayStudentID(Rebecca);
     empty_line();
-    
+
     David.display();
     empty_line();
-    
+
     Lucy.display();
     empty_line();
 
